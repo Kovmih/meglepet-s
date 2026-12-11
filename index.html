@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>🌸 Egy kis meglepetés</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="stars"></div>
+
+    <nav>
+        <button onclick="showPage('home')">🌸 Főoldal</button>
+        <button onclick="showPage('vibe')">🎵 Your Vibe</button>
+        <button onclick="showPage('lucky')">🍀 Lucky 6</button>
+        <button onclick="showPage('mood')">💗 Hangulat</button>
+    </nav>
+
+
+    <section id="home" class="page active">
+
+        <div class="card">
+
+            <h1>Van itt valami neked 🌸</h1>
+
+            <p>
+                Egy kis oldal, amit azért készítettem,
+                mert szerettem volna valamit létrehozni,
+                ami egy kicsit rólad szól.
+            </p>
+
+
+            <div class="flower">
+                🌷
+            </div>
+
+
+            <h2>Rólad</h2>
+
+            <p>
+                💗 Kedvenc szín: rózsaszín<br>
+                🌷 Kedvenc virág: liliom<br>
+                🐶 Szofi<br>
+                🥤 Red Bull<br>
+                🏐 Röplabda<br>
+                🍀 A szám, ami mindig visszatér: 6
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <section id="vibe" class="page">
+
+        <div class="card">
+
+            <h1>🎵 Your Vibe</h1>
+
+            <div class="music">
+
+                <div>🌙 The Weeknd</div>
+                <div>🌹 Lana Del Rey</div>
+                <div>🖤 Chase Atlantic</div>
+                <div>🌃 The Neighbourhood</div>
+
+            </div>
+
+            <p>
+                Kicsit olyan, mint az a hangulat,
+                amit ezek a zenék adnak:
+                különleges és emlékezetes.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <section id="lucky" class="page">
+
+        <div class="card">
+
+            <h1>🍀 Lucky 6</h1>
+
+            <p>
+                A 6-os nem csak egy szám.
+            </p>
+
+            <h2 id="six" onclick="sixClick()">6</h2>
+
+            <p id="sixText">
+                Kattints rá 6-szor ✨
+            </p>
+
+
+            <div class="volley">
+
+                🏐 11 ❤️ 11
+
+            </div>
+
+            <p>
+                Lehet csak véletlen...
+                de ez egy szép közös szám.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+
+    <section id="mood" class="page">
+
+        <div class="card">
+
+            <h1>💗 Hogy érzed magad?</h1>
+
+
+            <div class="moods">
+
+                <button onclick="mood('sad')">😢 Szomorú</button>
+
+                <button onclick="mood('happy')">😊 Boldog</button>
+
+                <button onclick="mood('tired')">😴 Fáradt</button>
+
+                <button onclick="mood('stress')">😰 Stresszes</button>
+
+                <button onclick="mood('fear')">😨 Fél</button>
+
+            </div>
+
+
+            <p id="moodText"></p>
+
+
+        </div>
+
+    </section>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
