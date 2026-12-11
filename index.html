@@ -2,156 +2,481 @@
 <html lang="hu">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>🌸 Egy kis meglepetés</title>
+    <title>🌸 Egy kis hely neked</title>
 
     <link rel="stylesheet" href="style.css">
 
 </head>
 
+
 <body>
 
-    <div class="stars"></div>
+
+    <div class="background"></div>
+
+    <div class="particles"></div>
+
+
+
+
 
     <nav>
-        <button onclick="showPage('home')">🌸 Főoldal</button>
-        <button onclick="showPage('vibe')">🎵 Your Vibe</button>
-        <button onclick="showPage('lucky')">🍀 Lucky 6</button>
-        <button onclick="showPage('mood')">💗 Hangulat</button>
+
+        <button onclick="openSection('home')">
+            🌸 Főoldal
+        </button>
+
+
+        <button onclick="openSection('about')">
+            🌷 Rólad
+        </button>
+
+
+        <button onclick="openSection('music')">
+            🎵 Zene
+        </button>
+
+
+        <button onclick="openSection('six')">
+            🍀 6
+        </button>
+
+
+        <button onclick="openSection('mood')">
+            💗 Hangulat
+        </button>
+
+
     </nav>
 
 
-    <section id="home" class="page active">
 
-        <div class="card">
 
-            <h1>Van itt valami neked 🌸</h1>
 
-            <p>
-                Egy kis oldal, amit azért készítettem,
-                mert szerettem volna valamit létrehozni,
-                ami egy kicsit rólad szól.
-            </p>
+    <!-- TITKOS GOMB -->
+
+    <div class="secret-button" onclick="openSection('secret')">
+
+        🌸
+
+    </div>
+
+
+
+
+
+
+
+
+
+    <!-- FŐOLDAL -->
+
+
+    <section id="home" class="section active">
+
+
+        <div class="glass">
 
 
             <div class="flower">
-                🌷
+
+                🌸
+
             </div>
 
 
-            <h2>Rólad</h2>
+
+            <h1>
+
+                Egy kis hely, ami rólad szól
+
+            </h1>
+
+
 
             <p>
-                💗 Kedvenc szín: rózsaszín<br>
-                🌷 Kedvenc virág: liliom<br>
-                🐶 Szofi<br>
-                🥤 Red Bull<br>
-                🏐 Röplabda<br>
-                🍀 A szám, ami mindig visszatér: 6
+
+                Apró dolgokból készítve,
+                amik miatt különleges vagy.
+
             </p>
 
+
+
+            <p>
+
+                🌷 pink • liliom • 6 • 11 • zene
+
+            </p>
+
+
+
         </div>
+
 
     </section>
 
 
 
-    <section id="vibe" class="page">
 
-        <div class="card">
 
-            <h1>🎵 Your Vibe</h1>
+
+
+
+
+    <!-- RÓLAD -->
+
+
+    <section id="about" class="section">
+
+
+        <div class="glass">
+
+
+            <h2>
+
+                🌷 Rólad
+
+            </h2>
+
+
+
+            <div class="big-icon">
+
+                🐶
+
+            </div>
+
+
+
+            <div class="info">
+
+
+                <p>
+                    🌸 Kedvenc szín: rózsaszín
+                </p>
+
+
+                <p>
+                    🌷 Kedvenc virág: liliom
+                </p>
+
+
+                <p>
+                    🐶 Szofi
+                </p>
+
+
+                <p>
+                    🥤 Red Bull
+                </p>
+
+
+                <p>
+                    🏐 Röplabda
+                </p>
+
+
+                <p>
+                    💇‍♀️ Gyönyörű hosszú haj
+                </p>
+
+
+                <p>
+                    ✨ Gyönyörű szemek
+                </p>
+
+
+                <p>
+                    🍀 Szerencseszám: 6
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+
+
+
+
+
+
+    <!-- ZENE -->
+
+
+    <section id="music" class="section">
+
+
+        <div class="glass">
+
+
+            <h2>
+
+                🎵 Zene
+
+            </h2>
+
+
 
             <div class="music">
 
-                <div>🌙 The Weeknd</div>
-                <div>🌹 Lana Del Rey</div>
-                <div>🖤 Chase Atlantic</div>
-                <div>🌃 The Neighbourhood</div>
+
+                <div>
+
+                    🌙 The Weeknd
+
+                </div>
+
+
+
+                <div>
+
+                    🖤 Chase Atlantic
+
+                </div>
+
+
+
+                <div>
+
+                    🌃 The Neighbourhood
+
+                </div>
+
+
+
+                <div>
+
+                    🌹 Lana Del Rey
+
+                </div>
+
+
 
             </div>
 
-            <p>
-                Kicsit olyan, mint az a hangulat,
-                amit ezek a zenék adnak:
-                különleges és emlékezetes.
-            </p>
 
         </div>
 
-    </section>
-
-
-
-    <section id="lucky" class="page">
-
-        <div class="card">
-
-            <h1>🍀 Lucky 6</h1>
-
-            <p>
-                A 6-os nem csak egy szám.
-            </p>
-
-            <h2 id="six" onclick="sixClick()">6</h2>
-
-            <p id="sixText">
-                Kattints rá 6-szor ✨
-            </p>
-
-
-            <div class="volley">
-
-                🏐 11 ❤️ 11
-
-            </div>
-
-            <p>
-                Lehet csak véletlen...
-                de ez egy szép közös szám.
-            </p>
-
-        </div>
 
     </section>
 
 
 
 
-    <section id="mood" class="page">
-
-        <div class="card">
-
-            <h1>💗 Hogy érzed magad?</h1>
 
 
-            <div class="moods">
 
-                <button onclick="mood('sad')">😢 Szomorú</button>
 
-                <button onclick="mood('happy')">😊 Boldog</button>
 
-                <button onclick="mood('tired')">😴 Fáradt</button>
+    <!-- 6-OS OLDAL -->
 
-                <button onclick="mood('stress')">😰 Stresszes</button>
 
-                <button onclick="mood('fear')">😨 Fél</button>
+    <section id="six" class="section">
+
+
+        <div class="glass">
+
+
+            <h2>
+
+                🍀 A 6-os története
+
+            </h2>
+
+
+
+            <div id="number6" onclick="sixClick()">
+
+                6
 
             </div>
 
 
-            <p id="moodText"></p>
+
+            <p id="sixMessage">
+
+                Kattints rá hatszor ✨
+
+            </p>
+
+
+
+
+            <div class="number11">
+
+                11 ❤️ 11
+
+            </div>
+
+
+
+            <p>
+
+                A 6-os mindig valahogy visszatér.
+                Egy dátum, egy emlék, egy kis jel.
+
+            </p>
 
 
         </div>
 
+
     </section>
 
 
+
+
+
+
+
+
+
+    <!-- HANGULAT -->
+
+
+    <section id="mood" class="section">
+
+
+        <div class="glass">
+
+
+            <h2>
+
+                💗 Hogy érzed magad?
+
+            </h2>
+
+
+
+            <p>
+
+                Válassz egy hangulatot és nyiss ki egy kártyát.
+
+            </p>
+
+
+
+            <div id="moodButtons">
+
+            </div>
+
+
+
+            <div id="cards">
+
+            </div>
+
+
+
+        </div>
+
+
+    </section>
+
+
+
+
+
+
+
+
+
+    <!-- TITKOS OLDAL -->
+
+
+    <section id="secret" class="section">
+
+
+        <div class="glass secret">
+
+
+            <h2>
+
+                💗 Egy kis titkos hely
+
+            </h2>
+
+
+
+            <div class="secret-flower">
+
+                🌷
+
+            </div>
+
+
+
+            <p>
+
+                Ezt a helyet csak azért készítettem,
+                mert vannak emberek, akik megérdemelnek
+                egy saját kis világot.
+
+            </p>
+
+
+
+            <p>
+
+                Nem csak azok a dolgok számítanak,
+                amiket mindenki lát.
+
+                Hanem az apró dolgok is:
+
+                a mosolyod,
+                a kedvességed,
+                az álmaid,
+                és azok a dolgok, amik miatt te te vagy.
+
+            </p>
+
+
+
+            <div class="secret-number">
+
+                6 ✨ 11
+
+            </div>
+
+
+
+            <p>
+
+                Maradj mindig ilyen különleges. 🌸
+
+            </p>
+
+
+
+        </div>
+
+
+    </section>
+
+
+
+
+
+
+
+
+    <script src="moods.js"></script>
 
     <script src="script.js"></script>
+
 
 </body>
 

@@ -1,268 +1,556 @@
-let sixCounter = 0;
+// ==========================
+// OLDALVÁLTÁS
+// ==========================
 
 
-/* Oldalak váltása */
+function openSection(id) {
 
-function showPage(page) {
 
-    let pages = document.querySelectorAll(".page");
+    const sections =
+        document.querySelectorAll(".section");
 
-    pages.forEach(p => {
-        p.classList.remove("active");
+
+
+    sections.forEach(section => {
+
+        section.classList.remove("active");
+
     });
 
 
-    document.getElementById(page).classList.add("active");
+
+    const target =
+        document.getElementById(id);
 
 
-    createFlowers();
+
+    if (target) {
+
+        target.classList.add("active");
+
+    }
+
+
 
 }
 
 
 
-/* 6-os titok */
+
+// ==========================
+// HANGULATOK BETÖLTÉSE
+// ==========================
+
+
+const moodButtons =
+    document.getElementById("moodButtons");
+
+
+
+function loadMoods() {
+
+
+    if (!moodButtons) return;
+
+
+
+    for (let mood in moods) {
+
+
+
+        const button =
+            document.createElement("button");
+
+
+
+        button.className =
+            "mood-button";
+
+
+
+        button.innerHTML =
+
+            moods[mood].emoji +
+
+            " " +
+
+            moods[mood].name;
+
+
+
+        button.onclick = () => {
+
+
+            showMoodCards(mood);
+
+
+        };
+
+
+
+        moodButtons.appendChild(button);
+
+
+
+    }
+
+
+
+}
+
+
+
+loadMoods();
+
+
+
+
+
+
+
+
+
+// ==========================
+// KÁRTYÁK LÉTREHOZÁSA
+// ==========================
+
+
+function showMoodCards(type) {
+
+
+
+    const cards =
+        document.getElementById("cards");
+
+
+
+    cards.innerHTML = "";
+
+
+
+    moods[type].messages.forEach(
+        (message, index) => {
+
+
+
+            const card =
+                document.createElement("div");
+
+
+
+            card.className = "card";
+
+
+
+            card.style.animationDelay =
+
+                (index * 0.03) + "s";
+
+
+
+            card.innerHTML = `
+
+
+<div class="card-inner">
+
+
+<div class="card-front">
+
+
+🌷
+
+<br>
+
+Nyisd ki 💗
+
+
+</div>
+
+
+
+<div class="card-back">
+
+
+${message}
+
+
+</div>
+
+
+</div>
+
+
+`;
+
+
+
+            card.onclick = () => {
+
+
+                card.classList.toggle("open");
+
+
+            };
+
+
+
+            cards.appendChild(card);
+
+
+
+        });
+
+
+}
+
+
+
+
+
+
+
+
+
+// ==========================
+// 6-OS TITOK
+// ==========================
+
+
+let sixCount = 0;
+
+
 
 function sixClick() {
 
-    sixCounter++;
 
 
-    let text = document.getElementById("sixText");
+    sixCount++;
 
 
-    if (sixCounter < 6) {
+
+    const text =
+        document.getElementById("sixMessage");
+
+
+
+    if (sixCount < 6) {
+
 
         text.innerHTML =
-            "Még " + (6 - sixCounter) + " kattintás ✨";
+
+            "Még "
+
+            +
+
+            (6 - sixCount)
+
+            +
+
+            " kattintás ✨";
+
 
     }
 
 
-    if (sixCounter === 6) {
-
-        text.innerHTML =
-            `
-        🍀 Megtaláltad a titkot 🍀
-        <br><br>
-        A 6-os nem csak egy szám.
-        <br>
-        Május 6., fontos napok,
-        emlékek és emberek kapcsolódnak hozzá.
-        <br><br>
-        Lehet véletlen...
-        vagy lehet, hogy tényleg különleges.
-        🌸
-        `;
 
 
-        createHearts();
+    if (sixCount === 6) {
+
+
+
+        text.innerHTML = `
+
+
+🌸 Megtaláltad 🌸
+
+<br><br>
+
+A 6-os nem csak egy szám.
+
+<br><br>
+
+Egy születési dátum,
+egy emlék,
+egy kis jel,
+ami újra és újra visszatér.
+
+<br><br>
+
+🍀✨
+
+
+`;
+
+
+
+        sixAnimation();
+
+
 
     }
 
-}
-
-
-
-/* Hangulat üzenetek */
-
-
-const moods = {
-
-
-    sad: [
-
-        "Nem baj, ha ma nem a legjobb napod. Holnap új lehetőség vár. 🌸",
-
-        "A rossz napok elmúlnak. Addig is vigyázz magadra. 🤍",
-
-        "Remélem hamarosan újra látom azt a mosolyt."
-
-    ],
-
-
-    happy: [
-
-        "Remélem sokáig megmarad ez a mosoly. 💗",
-
-        "A boldogság nagyon jól áll neked.",
-
-        "Élvezd ki ezt a pillanatot. ✨"
-
-    ],
-
-
-
-    tired: [
-
-        "Pihenj egy kicsit, nem kell mindig mindent egyszerre csinálni. 🌙",
-
-        "A tested és az agyad is megérdemel egy kis nyugit.",
-
-        "Lehet egy Red Bull segít... de egy jó alvás még többet. 😄"
-
-    ],
-
-
-
-    stress: [
-
-        "Lassan, egy dolgot egyszerre. Menni fog. 🤍",
-
-        "Ne felejts el magadra is figyelni.",
-
-        "Már sok mindent megoldottál, ezt is meg fogod."
-
-    ],
-
-
-
-    fear: [
-
-        "Erősebb vagy, mint gondolnád.",
-
-        "Nem kell mindent egyedül cipelned.",
-
-        "Lépésről lépésre könnyebb lesz."
-
-    ]
-
-};
-
-
-
-function mood(type) {
-
-    let messages = moods[type];
-
-    let random =
-        messages[Math.floor(Math.random() * messages.length)];
-
-
-    document.getElementById("moodText").innerHTML = random;
-
-
-    createFlowers();
 
 }
 
 
 
 
-/* Liliomszirmok */
-
-
-function createFlowers() {
-
-    for (let i = 0; i < 15; i++) {
-
-        let flower = document.createElement("div");
-
-        flower.innerHTML = "🌸";
-
-        flower.style.position = "fixed";
-
-        flower.style.left = Math.random() * 100 + "vw";
-
-        flower.style.top = "-50px";
-
-        flower.style.fontSize =
-            (20 + Math.random() * 25) + "px";
-
-
-        flower.style.animation =
-            "fall 5s linear";
-
-
-        document.body.appendChild(flower);
 
 
 
-        setTimeout(() => {
 
-            flower.remove();
 
-        }, 5000);
+// ==========================
+// HÁTTÉR ANIMÁCIÓ
+// ==========================
+
+
+function createParticles() {
+
+
+
+    const container =
+
+        document.querySelector(".particles");
+
+
+
+    if (!container) return;
+
+
+
+    const symbols = [
+
+
+        "🌸",
+
+        "✨",
+
+        "💗",
+
+        "🌷",
+
+        "⭐",
+
+        "🤍"
+
+
+    ];
+
+
+
+    for (let i = 0; i < 45; i++) {
+
+
+
+        const particle =
+            document.createElement("span");
+
+
+
+        particle.innerHTML =
+
+            symbols[
+
+            Math.floor(
+                Math.random() * symbols.length
+            )
+
+            ];
+
+
+
+        particle.style.left =
+
+            Math.random() * 100 + "vw";
+
+
+
+        particle.style.animationDuration =
+
+            (8 + Math.random() * 15)
+
+            +
+
+            "s";
+
+
+
+        particle.style.animationDelay =
+
+            Math.random() * 10
+
+            +
+
+            "s";
+
+
+
+        container.appendChild(particle);
+
+
 
     }
+
+
 
 }
 
 
 
+createParticles();
 
-/* Szívek */
 
-function createHearts() {
+
+
+
+
+
+
+
+// ==========================
+// 6-OS VIRÁG ESŐ
+// ==========================
+
+
+function sixAnimation() {
+
+
 
     for (let i = 0; i < 40; i++) {
 
 
-        let heart = document.createElement("div");
+
+        const item =
+            document.createElement("div");
 
 
-        heart.innerHTML = "❤️";
+
+        item.innerHTML =
+
+            Math.random() > 0.5
+
+                ?
+
+                "🌸"
+
+                :
+
+                "💗";
 
 
-        heart.style.position = "fixed";
 
-        heart.style.left = Math.random() * 100 + "vw";
-
-        heart.style.top = "-50px";
-
-        heart.style.fontSize =
-            (20 + Math.random() * 30) + "px";
+        item.style.position = "fixed";
 
 
-        heart.style.animation =
-            "fall 4s linear";
+
+        item.style.top = "-50px";
 
 
-        document.body.appendChild(heart);
+
+        item.style.left =
+
+            Math.random() * 100 + "vw";
+
+
+
+        item.style.fontSize =
+
+            20 +
+
+            Math.random() * 25
+
+            +
+
+            "px";
+
+
+
+        item.style.zIndex = "50";
+
+
+
+        item.style.animation =
+
+            "fall 5s linear";
+
+
+
+        document.body.appendChild(item);
 
 
 
         setTimeout(() => {
 
-            heart.remove();
 
-        }, 4000);
+            item.remove();
+
+
+        }, 5000);
+
 
 
     }
+
 
 }
 
 
 
-/* animáció hozzáadása */
 
 
-let style = document.createElement("style");
+
+
+
+// eső animáció
+
+
+const style =
+    document.createElement("style");
+
+
 
 style.innerHTML = `
 
+
 @keyframes fall{
+
 
 from{
 
-transform:translateY(-100px) rotate(0deg);
+
+transform:
+
+translateY(-50px)
+rotate(0deg);
+
 
 opacity:1;
+
 
 }
 
 
 to{
 
-transform:translateY(110vh) rotate(360deg);
+
+transform:
+
+translateY(110vh)
+rotate(360deg);
+
 
 opacity:0;
 
-}
 
 }
+
+
+}
+
 
 `;
+
+
 
 document.head.appendChild(style);
